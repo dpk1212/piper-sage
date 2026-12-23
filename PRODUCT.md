@@ -47,9 +47,9 @@ Confirmed:
 - Progress is gated by click puzzles: photo flip, window search, paste test, path puzzles, timeline, and the hollow annual.
 - Motion is part of the comic: pins drop, yarn draws, panels wipe in, the photo flips, the solved stamp lands. Reduced motion keeps the state changes.
 
-Open:
-- Hosting URL for the gift.
-- GitHub auth is currently invalid on this machine and must be restored before the repo can be created.
+Confirmed after build:
+- GitHub repository: https://github.com/dpk1212/piper-sage
+- Gift URL: https://dpk1212.github.io/piper-sage/
 
 ## Brand Commitments
 

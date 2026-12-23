@@ -2,7 +2,13 @@
 
 A playable Christmas mystery starring Piper Sage and Tiger.
 
-Open `index.html` in a browser, or serve the folder:
+Play Chapter One here:
+
+https://dpk1212.github.io/piper-sage/
+
+Fresh start: https://dpk1212.github.io/piper-sage/?fresh=1
+
+Or serve the folder locally:
 
 ```bash
 python3 -m http.server 8080
