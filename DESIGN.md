@@ -11,6 +11,8 @@ colors:
   yarn: "#b42318"
   masthead: "#d1261c"
   cork-night: "#4a2a12"
+  panel-night: "#140e0a"
+  comic-border: "#0d0906"
 typography:
   display:
     fontFamily: "Archivo Black, sans-serif"
@@ -65,7 +67,7 @@ Anti-reference: a generic mystery menu of title, continue, and a single portrait
 
 ## Colors
 
-Cork brown is the ground, taken from the photographic cork plate. Paper and cream carry cards, captions, and speech balloons. Ink is the reading color. Yarn red is the only action and accusation color. Masthead red belongs to the comic title plate.
+Cork brown is the ground, taken from the photographic cork plate. Paper and cream carry cards, captions, and speech balloons. Ink is the reading color. Yarn red is the only action and accusation color. Masthead red belongs to the comic title plate. Comic panels sit on panel-night with a comic-border edge.
 
 ## Typography
 
@@ -96,6 +98,8 @@ Paper is rectangular and slightly rotated. Pins are circular photographic brass 
 **Accusation board.** Suspect and evidence photographs pinned on cork. A chosen photograph takes a brass pin.
 
 **Rail.** Case Board, Chapters, Clues, set on cork at the bottom.
+
+**Preview.** A separate page at `/preview/`. Comic pictures fill the viewport. A thin photographic cork rim stays around the comic. The masthead is pinned. Captions and balloons stay. Turn the page is the only action. No puzzles, clues, or accusation.
 
 Motion: pins drop, yarn draws, panels wipe in, the polaroid flips, the solved stamp slams. Reduced motion keeps the state change and drops the travel.
 

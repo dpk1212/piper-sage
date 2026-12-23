@@ -8,6 +8,10 @@ https://dpk1212.github.io/piper-sage/
 
 Fresh start: https://dpk1212.github.io/piper-sage/?fresh=1
 
+Preview, story and pictures only:
+
+https://dpk1212.github.io/piper-sage/preview/
+
 Or serve the folder locally:
 
 ```bash

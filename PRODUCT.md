@@ -50,6 +50,7 @@ Confirmed:
 Confirmed after build:
 - GitHub repository: https://github.com/dpk1212/piper-sage
 - Gift URL: https://dpk1212.github.io/piper-sage/
+- Preview URL: https://dpk1212.github.io/piper-sage/preview/
 
 ## Brand Commitments
 
