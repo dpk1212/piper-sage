@@ -1,0 +1,130 @@
+{
+  "title": "Choose the look of Adventures of Piper Sage",
+  "question": "The roll assigned the evidence corkboard. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Evidence Corkboard",
+      "kicker": "THE ROLL",
+      "lineage": "detective case boards: cork, pins, photos, red string",
+      "thesis": "The whole game is one case board she works with Piper and Tiger.",
+      "palette": ["#c4a574", "#c23b2e", "#f4efe4", "#1c1914"],
+      "materials": ["cork", "photo paper", "red yarn", "brass pins"],
+      "viewport": "A full corkboard fills the phone. Chapter One is pinned in the center, Piper and Tiger photos at the top, Open Case as a pinned card.",
+      "risk": "Can feel like a crime-show prop if the comic art and her likeness do not lead.",
+      "raised": [
+        { "from": "sleeping-city-fold", "raise": "The board owns the whole viewport as one continuous object, edge to edge." },
+        { "from": "curved-crease-shell", "raise": "One object, one scale, one viewpoint: no second board beside the first." },
+        { "from": "arcade-pixel-glow", "raise": "Clue states follow strict laws: locked, found, and accused never share a look." },
+        { "from": "seven-segment", "raise": "Empty pin holes stay visible, so missing clues are designed, not blank." },
+        { "from": "well-traveled-passport", "raise": "Solved chapters stamp the board and stay there." },
+        { "from": "tdr-info-noise", "raise": "The case title shouts and never shrinks on a phone." }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.jpg"
+    },
+    {
+      "id": "model-pick",
+      "label": "Spinner-Rack Comic",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "newsstand comic books and spinner racks",
+      "thesis": "She opens a comic, and the comic is the game.",
+      "palette": ["#f3ead2", "#1a1a1a", "#e23b2f", "#2f6fed"],
+      "materials": ["newsprint", "process ink", "cover gloss", "panel gutters"],
+      "viewport": "A comic cover fills the phone: Adventures of Piper Sage, Chapter One, Piper and Tiger drawn from the photos, Open Issue as the cover action.",
+      "risk": "This is the familiar comic-game path, and it can flatten into a picture book if play is weak.",
+      "comp": ".impeccable/mocks/decision/model-pick.jpg"
+    },
+    {
+      "id": "challenger-passport",
+      "label": "Case Passport",
+      "verdict": "competitive",
+      "lineage": "well-traveled passport booklets",
+      "thesis": "Each solved case stamps a detective booklet she keeps.",
+      "palette": ["#6b1f2a", "#c7a240", "#f7f0e4", "#1e2a56"],
+      "materials": ["leather cover", "security paper", "stamp ink"],
+      "viewport": "An open booklet: Piper’s detective ID on the left, Chapter One visa on the right, Begin Case as the stamp action.",
+      "case": "Holds the Christmas-keepsake feeling. Loses because a passport is a record, not a mystery she plays.",
+      "risk": "Reads like a scrapbook if investigation never leaves the pages.",
+      "comp": ".impeccable/mocks/decision/challenger-passport.jpg",
+      "hero": ".impeccable/quality-bar/vernacular-ephemera-well-traveled-passport-hero.jpg",
+      "board": ".impeccable/quality-bar/vernacular-ephemera-well-traveled-passport.jpg"
+    },
+    {
+      "id": "challenger-arcade",
+      "label": "Arcade Cabinet",
+      "verdict": "competitive",
+      "lineage": "pixel-art arcade cabinet screens",
+      "thesis": "The gift boots like a cabinet: insert coin, play Piper.",
+      "palette": ["#0b0b12", "#f5d000", "#3dff6e", "#ff4d4d"],
+      "materials": ["phosphor black", "scanlines", "sprite tiles"],
+      "viewport": "A cabinet screen: pixel Piper and Tiger, Chapter One, Press Start.",
+      "case": "Holds the fact that this is a game. Loses because pixel art cannot carry her face or Tiger’s real markings.",
+      "risk": "Cute retro, and no longer her comic.",
+      "comp": ".impeccable/mocks/decision/challenger-arcade.jpg",
+      "hero": ".impeccable/quality-bar/medium-native-crt-arcade-pixel-glow-hero.jpg",
+      "board": ".impeccable/quality-bar/medium-native-crt-arcade-pixel-glow.jpg"
+    },
+    {
+      "id": "challenger-sleeping-city",
+      "label": "Sleeping City Fold",
+      "verdict": "declined",
+      "lineage": "quilted dreaming city maps",
+      "palette": ["#0d1b3a", "#e0b84c", "#f4efe4"],
+      "materials": ["night cloth", "embroidered light"],
+      "case": "A dreaming quilt city is not her comic and not a detective case.",
+      "kept": "Total environmental commitment.",
+      "hero": ".impeccable/quality-bar/dream-surreal-impossible-worlds-sleeping-city-fold-hero.jpg"
+    },
+    {
+      "id": "challenger-crease",
+      "label": "Curved Crease Shell",
+      "verdict": "declined",
+      "lineage": "curved paper fold systems",
+      "palette": ["#f3eee4", "#2b2b2b", "#8a8175"],
+      "materials": ["cotton paper", "compass arc"],
+      "case": "A paper sculpture does not identify as Piper Sage or a mystery.",
+      "kept": "One object, one scale, one viewpoint.",
+      "hero": ".impeccable/quality-bar/paper-folds-pleats-deployable-curved-crease-shell-hero.jpg"
+    },
+    {
+      "id": "challenger-segments",
+      "label": "Seven-Segment Case Clock",
+      "verdict": "declined",
+      "lineage": "LED clocks and scoreboards",
+      "palette": ["#120808", "#ff2a2a", "#3dff6e"],
+      "materials": ["LED segments", "matte black"],
+      "case": "A clock face cannot tell a comic detective story.",
+      "kept": "Absence is designed: empty states stay visible.",
+      "hero": ".impeccable/quality-bar/signals-instruments-seven-segment-alarm-clock-hero.jpg"
+    },
+    {
+      "id": "challenger-tdr",
+      "label": "Info-Noise Sleeve",
+      "verdict": "declined",
+      "lineage": "Designers Republic record sleeves",
+      "palette": ["#000000", "#ff00aa", "#ff5a00", "#ffffff"],
+      "materials": ["flat print", "hazard marks"],
+      "case": "Hostile club graphics fight a warm Christmas comic gift.",
+      "kept": "One shouting title that never shrinks.",
+      "hero": ".impeccable/quality-bar/tdr-info-noise-sleeve-hero.jpg"
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A polished point-and-click detective menu, played straight.",
+    "palette": ["#1b1f2a", "#f5f0e6", "#c9a227"],
+    "materials": ["dark UI panels", "illustrated scenes"],
+    "viewport": "Title, Continue, New Case, and a character portrait beside the menu.",
+    "risk": "Looks like every other mystery game by design.",
+    "comp": ".impeccable/mocks/decision/canon.jpg"
+  },
+  "steer": true
+}
