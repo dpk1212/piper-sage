@@ -584,7 +584,7 @@
           <div class="statement-lines">
             ${lines.map((line) => `<button class="line-pick ${solved && line.id === "b" ? "struck" : ""}" data-id="${line.id}">${line.text}</button>`).join("")}
           </div>
-          ${solved ? `<p>The miracle has a hole in it.</p><button class="primary" id="puzzleDone">Find Big Dog.</button>` : ""}
+          ${solved ? `<p>The miracle has a hole in it.</p><button class="primary" id="puzzleDone">Look at Mara again.</button>` : ""}
           ${state.flags.puzzleNote ? `<p class="hint">${state.flags.puzzleNote}</p>` : ""}
           ${hint ? `<p class="hint">${hint}</p>` : ""}
           <button class="ghost" id="toBoard">Back to the corkboard</button>
@@ -616,11 +616,11 @@
 
   function renderTimeline(scene) {
     const events = [
-      { id: "close", time: "8:40", label: "The shop closes. The collar is still in the window.", image: "public/art/shop-window-collar.jpg" },
-      { id: "helen", time: "9:15", label: "A light stays on after closing.", image: "public/art/shop-interior-morning.jpg" },
-      { id: "julian", time: "10:50", label: "Someone bangs on the glass.", image: "public/art/shop-window-collar.jpg" },
-      { id: "swap", time: "12:05", label: "The velvet looks wrong.", image: "public/art/paste-collar.jpg" },
-      { id: "photo", time: "12:14", label: "A photograph is taken from across the street.", image: "public/art/midnight-polaroid.jpg" }
+      { id: "close", time: "8:40", label: "Mara closes the shop. Vale's collar is still in the window.", image: "public/art/shop-window-collar.jpg" },
+      { id: "helen", time: "9:15", label: "Helen is still inside. A light stays on after closing.", image: "public/art/shop-interior-morning.jpg" },
+      { id: "julian", time: "10:50", label: "Julian bangs on the glass for the collar.", image: "public/art/shop-window-collar.jpg" },
+      { id: "swap", time: "12:05", label: "The collar in the window looks wrong.", image: "public/art/paste-collar.jpg" },
+      { id: "photo", time: "12:14", label: "Big Dog photographs the empty velvet from across the street.", image: "public/art/midnight-polaroid.jpg" }
     ];
     if (!state.puzzle.timelineOrder) {
       state.puzzle.timelineOrder = events.map((item) => item.id).sort(() => Math.random() - 0.5);
@@ -760,7 +760,7 @@
       <main class="board-play accuse-board">
         ${holes()}
         <header class="masthead"><h1>Accusation</h1></header>
-        <p class="chapter-note">Pin the thief, the prize, and the proof. A wrong theory returns you to the board.</p>
+        <p class="chapter-note">Pin who emptied the window, what they wanted, and what breaks Helen's miracle. A wrong theory returns you to the board.</p>
         <p class="accuse-label">Who emptied the window?</p>
         ${accuseChoice("culprit", [
           { id: "mara", label: "Mara Ellison", image: "public/art/mara-portrait.jpg" },
