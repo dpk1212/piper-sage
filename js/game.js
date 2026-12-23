@@ -47,8 +47,68 @@
   }
 
   function missingProofNote() {
-    const missing = story.proofs.filter((id) => !state.clues.includes(id)).map((id) => story.clues[id].title);
-    return missing.length ? "Some proofs are still missing. Keep looking before you pin a theory." : "";
+    const missing = story.proofs.filter((id) => !state.clues.includes(id));
+    if (!missing.length) return "";
+    return missing.map((id) => `${story.clues[id].title}: ${story.proofHelp[id]}`).join(" ");
+  }
+
+  function hasClue(id) {
+    return state.clues.includes(id);
+  }
+
+  function caseBrief() {
+    const lines = [
+      "Tomorrow night the Lantern will read Vale's lost chapter. Shop legend says it was hidden with the collar.",
+      "Big Dog photographed the empty velvet at 12:14 and brought Piper the case."
+    ];
+    if (hasClue("tigerRefuse")) {
+      lines.push("By morning a collar was back on the velvet. Tiger refused it.");
+    }
+    if (hasClue("pasteScratch")) {
+      lines.push("The gems scratched the velvet. The collar that came home is a paste copy.");
+    }
+    if (hasClue("insideLock")) {
+      lines.push("The window lock turns from the inside. Someone with a shop key opened it.");
+    }
+    if (hasClue("helenLetter")) {
+      lines.push("The lost chapter was the public story. A letter in the collar names Helen's old sale of a Vale page. The jewels were never the prize.");
+    }
+    if (hasClue("helenNight")) {
+      lines.push("Helen took that letter at 9:15 and put Vale's collar back. She did not empty the window.");
+    }
+    if (hasClue("realCollar")) {
+      lines.push("Vale's real collar was in a hollow Christmas annual. A green thread is caught in the lining.");
+    }
+    return `
+      <section class="case-brief">
+        <h2>The case so far</h2>
+        ${lines.map((line) => `<p>${line}</p>`).join("")}
+      </section>
+    `;
+  }
+
+  function proofChecklist(compact) {
+    if (compact) {
+      return `
+        <section class="proof-chips" aria-label="The four proofs">
+          ${story.proofs.map((id) => {
+            const found = state.clues.includes(id);
+            return `<p class="${found ? "have" : "need"}">${found ? "Found" : "Missing"}: ${story.clues[id].title}</p>`;
+          }).join("")}
+        </section>
+      `;
+    }
+    return `
+      <section class="proof-check">
+        <h2>The four proofs</h2>
+        <p class="proof-lead">These four cards must be in the case file before an accusation can be pinned.</p>
+        ${story.proofs.map((id) => {
+          const found = state.clues.includes(id);
+          const clue = story.clues[id];
+          return `<p class="${found ? "have" : "need"}">${found ? "Found" : "Still missing"}: ${clue.title}. ${found ? clue.text : story.proofHelp[id]}</p>`;
+        }).join("")}
+      </section>
+    `;
   }
 
   function foundSet(sceneId) {
@@ -77,6 +137,13 @@
     if (sceneId === "accuse") {
       state.returnScene = state.scene;
       state.screen = "accuse";
+      save();
+      render();
+      return;
+    }
+    if (sceneId === "clues") {
+      state.returnScene = state.scene === "accuse" ? "accusePrep" : state.scene;
+      state.screen = "clues";
       save();
       render();
       return;
@@ -122,7 +189,7 @@
       <nav class="rail">
         <button type="button" data-rail="board">CASE BOARD</button>
         <button type="button" data-rail="chapters">CHAPTERS</button>
-        <button type="button" data-rail="clues">CLUES</button>
+        <button type="button" data-rail="clues">CASE FILE</button>
       </nav>
     `;
   }
@@ -131,6 +198,9 @@
     app.querySelectorAll("[data-rail]").forEach((btn) => {
       btn.onclick = () => {
         if (btn.dataset.rail === "clues") {
+          if (state.screen === "accuse" || state.scene === "accusePrep") state.returnScene = "accusePrep";
+          else if (state.screen === "scene") state.returnScene = state.scene;
+          else state.returnScene = "";
           state.screen = "clues";
           save();
           render();
@@ -234,9 +304,11 @@
     app.innerHTML = `
       <main class="scene comic-scene cork-scene">
         <div class="comic-frame panel-in">
-          <img class="hero" src="${panel.image}" alt="">
-          ${panel.caption ? `<p class="caption">${panel.caption}</p>` : ""}
-          <div class="balloon">
+          <div class="hero-clip">
+            <img class="hero ken" src="${panel.image}" alt="">
+          </div>
+          ${panel.caption ? `<p class="caption caption-in">${panel.caption}</p>` : ""}
+          <div class="balloon balloon-pop">
             <p class="who">${panel.speaker || ""}</p>
             <p>${panel.line || ""}</p>
           </div>
@@ -269,14 +341,66 @@
     }
   }
 
+  function renderCutscene(scene) {
+    const panels = scene.panels || [];
+    const i = Math.min(state.panel, Math.max(panels.length - 1, 0));
+    const panel = panels[i] || {};
+    const last = i >= panels.length - 1;
+    app.innerHTML = `
+      <main class="scene cutscene-scene">
+        <div class="cutscene panel-in">
+          <button class="cutscene-stage" id="cutAdvance" type="button" aria-label="${last ? (scene.doneLabel || "Back to the case") : "Continue the scene"}">
+            ${panel.stamp ? `<p class="time-stamp slam">${panel.stamp}</p>` : ""}
+            <img class="cutscene-art ken" src="${panel.image}" alt="">
+          </button>
+          ${panel.caption ? `<p class="caption cut-caption caption-in">${panel.caption}</p>` : ""}
+          <div class="balloon cut-balloon balloon-pop">
+            <p class="who">${panel.speaker || ""}</p>
+            <p>${panel.line || ""}</p>
+          </div>
+        </div>
+        <div class="comic-nav">
+          <button class="primary" id="nextCut">${last ? (scene.doneLabel || "Back to the case") : "Continue"}</button>
+          ${i > 0 ? `<button class="ghost prev-page" id="prevPanel">Previous page</button>` : ""}
+          <button class="ghost" id="toBoard">Back to the corkboard</button>
+        </div>
+        <p class="page-count">${i + 1} / ${panels.length}</p>
+        ${rail()}
+      </main>
+    `;
+    bindRail();
+    const advance = () => {
+      if (!last) {
+        state.panel = i + 1;
+        save();
+        render();
+        return;
+      }
+      go(scene.next);
+    };
+    document.getElementById("nextCut").onclick = advance;
+    document.getElementById("cutAdvance").onclick = advance;
+    document.getElementById("toBoard").onclick = () => go("board");
+    const prev = document.getElementById("prevPanel");
+    if (prev) {
+      prev.onclick = () => {
+        state.panel = Math.max(0, i - 1);
+        save();
+        render();
+      };
+    }
+  }
+
   function renderTalk(scene) {
     app.innerHTML = `
       <main class="scene comic-scene cork-scene">
         <div class="comic-frame panel-in">
-          <img class="hero talk-hero" src="${scene.image || scene.portrait}" alt="">
+          <div class="hero-clip">
+            <img class="hero talk-hero ken" src="${scene.image || scene.portrait}" alt="">
+          </div>
           <div class="talk-card">
             <img src="${scene.portrait}" alt="${scene.speaker}">
-            <div class="balloon">
+            <div class="balloon balloon-pop">
               <p class="who">${scene.speaker}</p>
               <p>${scene.line}</p>
             </div>
@@ -398,7 +522,7 @@
               </span>
             </span>
           </button>
-          <p>${flipped ? "The cushion is empty. No collar. No jewels. Big Dog saw this, and he waited." : "Tiger will not leave the pin alone. Tap the photo."}</p>
+          <p>${flipped ? "The cushion is empty. No collar. No jewels. Big Dog saw this, photographed it, and brought it to you." : "Tiger will not leave the pin alone. Tap the photo."}</p>
           ${flipped ? `<button class="primary" id="puzzleDone">Keep the photo. Go to the shop.</button>` : ""}
           <button class="ghost" id="toBoard">Back to the corkboard</button>
         </article>
@@ -617,9 +741,9 @@
   function renderTimeline(scene) {
     const events = [
       { id: "close", time: "8:40", label: "Mara closes the shop. Vale's collar is still in the window.", image: "public/art/shop-window-collar.jpg" },
-      { id: "helen", time: "9:15", label: "Helen is still inside. A light stays on after closing.", image: "public/art/shop-interior-morning.jpg" },
-      { id: "julian", time: "10:50", label: "Julian bangs on the glass for the collar.", image: "public/art/shop-window-collar.jpg" },
-      { id: "swap", time: "12:05", label: "The collar in the window looks wrong.", image: "public/art/paste-collar.jpg" },
+      { id: "helen", time: "9:15", label: "Helen is still inside. She takes the letter and puts the collar back.", image: "public/art/shop-interior-morning.jpg" },
+      { id: "julian", time: "10:50", label: "Julian bangs on the glass for the collar. Helen refuses.", image: "public/art/shop-window-collar.jpg" },
+      { id: "swap", time: "12:05", label: "After Helen has gone home, the inside lock turns.", image: "public/art/paste-collar.jpg" },
       { id: "photo", time: "12:14", label: "Big Dog photographs the empty velvet from across the street.", image: "public/art/midnight-polaroid.jpg" }
     ];
     if (!state.puzzle.timelineOrder) {
@@ -715,28 +839,63 @@
     if (scene.type === "search") return renderSearch(scene);
     if (scene.type === "puzzle") return renderPuzzle(scene);
     if (scene.type === "talk") return renderTalk(scene);
+    if (scene.type === "cutscene") return renderCutscene(scene);
     if (scene.type === "accuse") return renderAccuse();
     renderComic(scene);
   }
 
   function renderClues() {
     const ids = Object.keys(story.clues).filter((id) => state.clues.includes(id));
+    const groups = (story.clueGroups || []).map((group) => {
+      const cards = ids.filter((id) => {
+        if (story.clues[id].group !== group.id || group.id === "proof") return false;
+        if (id === "emptyPhoto" && ids.includes("photoTruth")) return false;
+        return true;
+      });
+      if (!cards.length) return "";
+      return `
+        <section class="clue-group">
+          <h2>${group.title}</h2>
+          ${cards.map((id) => {
+            const clue = story.clues[id];
+            return `<article class="clue-pin pin-drop">${PIN}<h3>${clue.title}</h3><p>${clue.text}</p></article>`;
+          }).join("")}
+        </section>
+      `;
+    }).join("");
+    const backLabel = state.returnScene === "accusePrep"
+      ? "Back to the accusation"
+      : state.returnScene && story.scenes[state.returnScene]
+        ? "Back to the case"
+        : "Back to the corkboard";
     app.innerHTML = `
       <main class="board-play">
         ${holes()}
-        <header class="masthead"><h1>Clues</h1></header>
-        <p class="chapter-note">${ids.length ? "What the night has given you." : "The pins are empty. The case will fill them."}</p>
-        <section class="pins">
-          ${ids.length ? ids.map((id) => {
-            const clue = story.clues[id];
-            return `<article class="clue-pin pin-drop">${PIN}<h3>${clue.title}</h3><p>${clue.text}</p></article>`;
-          }).join("") : `<article class="clue-pin empty"><span class="hole-lg"></span><h3>Empty pin</h3><p>Keep looking.</p></article>`}
-        </section>
-        <p class="board-back"><button class="primary" id="toBoard">Back to the corkboard</button></p>
+        <header class="masthead"><h1>Case file</h1></header>
+        <p class="board-back"><button class="primary" id="toBoardTop">${backLabel}</button></p>
+        ${caseBrief()}
+        ${proofChecklist()}
+        ${ids.length ? groups : `<article class="clue-pin empty"><span class="hole-lg"></span><h3>Empty pin</h3><p>Keep looking. The case will fill these cards.</p></article>`}
+        <p class="board-back"><button class="primary" id="toBoard">${backLabel}</button></p>
         ${rail()}
       </main>
     `;
-    document.getElementById("toBoard").onclick = () => go("board");
+    const leaveFile = () => {
+      if (state.returnScene === "accusePrep") {
+        go("accusePrep");
+        return;
+      }
+      if (state.returnScene && story.scenes[state.returnScene]) {
+        state.screen = "scene";
+        state.scene = state.returnScene;
+        save();
+        render();
+        return;
+      }
+      go("board");
+    };
+    document.getElementById("toBoard").onclick = leaveFile;
+    document.getElementById("toBoardTop").onclick = leaveFile;
     bindRail();
   }
 
@@ -760,31 +919,35 @@
       <main class="board-play accuse-board">
         ${holes()}
         <header class="masthead"><h1>Accusation</h1></header>
-        <p class="chapter-note">Pin who emptied the window, what they wanted, and what breaks Helen's miracle. A wrong theory returns you to the board.</p>
-        <p class="accuse-label">Who emptied the window?</p>
+        <p class="chapter-note">Helen took the letter and went home. Pin three answers about what happened after that.</p>
+        ${proofChecklist(true)}
+        <p class="accuse-label">1. Who emptied the window after Helen went home?</p>
+        <p class="accuse-help">Helen took the letter. She did not take the collar.</p>
         ${accuseChoice("culprit", [
           { id: "mara", label: "Mara Ellison", image: "public/art/mara-portrait.jpg" },
           { id: "helen", label: "Helen Voss", image: "public/art/helen-portrait.jpg" },
-          { id: "julian", label: "Julian Peck", image: "public/art/julian-portrait.jpg" },
-          { id: "bigdog", label: "Big Dog", image: "public/art/big-dog-portrait.jpg" }
+          { id: "julian", label: "Julian Peck", image: "public/art/julian-portrait.jpg" }
         ])}
-        <p class="accuse-label">What was the real prize?</p>
+        <p class="accuse-label">2. What was the real prize?</p>
+        <p class="accuse-help">The lost chapter was the public story. Look at what was hidden in the collar.</p>
         ${accuseChoice("prize", [
-          { id: "letter", label: "The letter", image: "public/art/dust-jacket-letter.jpg" },
+          { id: "letter", label: "The letter in the collar", image: "public/art/dust-jacket-letter.jpg" },
           { id: "jewels", label: "The jewels", image: "public/art/paste-collar.jpg" },
           { id: "chapter", label: "The lost chapter", image: "public/art/torn-page-book.jpg" }
         ])}
-        <p class="accuse-label">Which proof breaks the miracle?</p>
+        <p class="accuse-label">3. What proves the collar left the window?</p>
+        <p class="accuse-help">Helen said it never left. One of these breaks that story.</p>
         ${accuseChoice("proof", [
-          { id: "photoTruth", label: "The 12:14 photo", image: "public/art/midnight-polaroid.jpg" },
+          { id: "photoTruth", label: "Big Dog's 12:14 photo", image: "public/art/midnight-polaroid.jpg" },
           { id: "replica", label: "Julian's collar", image: "public/art/paste-collar.jpg" },
           { id: "baker", label: "The green coat", image: "public/art/bakery-night.jpg" }
         ])}
         <div class="choices accuse-actions">
-          <button class="primary" id="makeAccuse">Pin the accusation</button>
+          <button class="primary" id="makeAccuse">${hasProofs() ? "Pin the three answers" : "Find the four proofs first"}</button>
+          <button class="ghost" id="openFile">Open the case file</button>
           <button class="ghost" id="toBoard">Back to the corkboard</button>
         </div>
-        <p class="chapter-note" id="accuseNote">${hasProofs() ? "The four proofs are on the board." : missingProofNote()}</p>
+        <p class="chapter-note" id="accuseNote">${hasProofs() ? "The four proofs are in. Pin one answer in each question." : missingProofNote()}</p>
         ${rail()}
       </main>
     `;
@@ -796,7 +959,17 @@
       };
     });
     document.getElementById("toBoard").onclick = () => go("board");
+    document.getElementById("openFile").onclick = () => go("clues");
     document.getElementById("makeAccuse").onclick = () => {
+      if (!hasProofs()) {
+        state.returnScene = "accusePrep";
+        go("clues");
+        return;
+      }
+      if (!state.puzzle.culprit || !state.puzzle.prize || !state.puzzle.proof) {
+        document.getElementById("accuseNote").textContent = "Pin one answer in each of the three questions.";
+        return;
+      }
       const ok = state.puzzle.culprit === "mara" && state.puzzle.prize === "letter" && state.puzzle.proof === "photoTruth" && hasProofs();
       if (ok) {
         state.solved = true;

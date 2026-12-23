@@ -2,46 +2,46 @@
   const ART = "../public/art/";
   const pages = [
     {
+      image: ART + "piper-sage-portrait.jpg",
+      caption: "Christmas week. Piper Sage is a private detective.",
+      speaker: "PIPER SAGE",
+      line: "My name is Piper Sage. I take the cases that do not sit right. I read endings twice: once for the plot, and once for the lie."
+    },
+    {
+      image: ART + "piper-tiger-home.jpg",
+      caption: "Tiger is her partner. He cannot talk. He notices everything.",
+      speaker: "TIGER",
+      line: "I inspect ribbons, motives, and breakfast. I have already decided the butler did it. I am usually wrong, and never sorry."
+    },
+    {
+      image: ART + "couple-comic.jpg",
+      caption: "Big Dog is the man she loves. He brings coffee, and sometimes a locked window.",
+      speaker: "BIG DOG",
+      line: "You notice what other people walk past. That is why I bring you the hard cases."
+    },
+    {
+      image: ART + "big-dog-portrait.jpg",
+      caption: "When a window looks wrong, he brings it to her.",
+      speaker: "BIG DOG",
+      line: "If I bring you a locked window, it is because I trust your eye."
+    },
+    {
       image: ART + "couple-lantern.jpg",
-      caption: "Christmas week. The Lantern is still a promise, not a case.",
+      caption: "Piper, Big Dog, and Tiger. Christmas week still belongs to the three of them.",
       speaker: "PIPER SAGE",
       line: "If this is a gift, it is a strange one. If it is a case, it already has my name on it."
     },
     {
-      image: ART + "piper-tiger-home.jpg",
-      caption: "The apartment is quiet enough to hear a page turn.",
+      image: ART + "splash-door.jpg?v=prev6",
+      caption: "The Lantern Bookshop is their Christmas place. Helen Voss owns it. Mara Ellison closes it.",
       speaker: "PIPER SAGE",
-      line: "I do not skip endings. I read them twice: once for the plot, and once for the lie."
+      line: "Last year Tiger slept on the window velvet until Helen pretended not to see. I promised Tiger the window seat again."
     },
     {
-      image: ART + "tiger-portrait.jpg",
-      caption: "Tiger, partner, critic, and self-appointed inspector of ribbons.",
-      speaker: "TIGER",
-      line: "I have already decided the butler did it. I am usually wrong, and never sorry."
-    },
-    {
-      image: ART + "piper-sage-portrait.jpg",
-      caption: "Piper Sage, before the night turns.",
+      image: ART + "shop-interior-morning.jpg",
+      caption: "The shop's famous book is The Midnight Collar. The last chapter was lost.",
       speaker: "PIPER SAGE",
-      line: "I read endings twice. Once for the plot, and once for the person who hoped I would miss the lie."
-    },
-    {
-      image: ART + "couple-comic.jpg",
-      caption: "Big Dog arrives with two coffees and a theory.",
-      speaker: "BIG DOG",
-      line: "You notice what other people walk past. That is why I bring you the locked windows."
-    },
-    {
-      image: ART + "big-dog-portrait.jpg",
-      caption: "The client, the coffee, the man who waits across the street.",
-      speaker: "BIG DOG",
-      line: "If I bring you a locked window, it is because I trust you more than I trust my own nerve."
-    },
-    {
-      image: ART + "splash-door.jpg",
-      caption: "The Lantern Bookshop is their Christmas place.",
-      speaker: "PIPER SAGE",
-      line: "Last year Tiger slept on the window velvet until Helen pretended not to see. This year the shop will read Vale's lost last chapter. I promised Tiger the window seat."
+      line: "Tomorrow night the Lantern will read Vale's lost last chapter. Shop legend says he hid it with his cat's collar."
     },
     {
       image: ART + "shop-window-collar.jpg",

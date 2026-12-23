@@ -18,7 +18,7 @@ Big Dog is the man who found the empty window, left the case, and stays in the s
 
 Christmas week. Tomorrow night The Lantern Bookshop will host a reading of the lost last chapter of *The Midnight Collar*, the final mystery by local legend I. R. Vale. The antique collar that belonged to Vale's cat sits in the locked front window. Shop legend says Vale hid the last chapter in that collar.
 
-At 12:14 a.m. Big Dog walks past, sees the velvet empty, and does not call the police. He pins the case for Piper, because she notices what other people miss.
+At 12:14 a.m. Big Dog walks past, sees the velvet empty, photographs it, and brings the case to Piper in the morning, because she notices what other people miss.
 
 By morning the collar is back in the window. Helen Voss says it was a prank, or a miracle, or a mistake. Tiger will not go near it.
 
@@ -28,7 +28,7 @@ That is the first hook: the stolen thing has returned, and the cat who loved it 
 
 These questions stay open on purpose. Each one pays off later.
 
-1. Why did Big Dog wait until morning to tell Piper, if he saw the empty window at midnight?
+1. What did Big Dog see at 12:14, and why does his photograph matter once the collar is back?
 2. Why is the collar back, and why does Tiger refuse the velvet he slept on all week?
 3. Why is one page torn from the shop's signed copy of *The Midnight Collar*?
 4. Why does the window lock from the inside if the glass was never broken?
@@ -57,7 +57,7 @@ The jewels were never the prize.
 - **10:50 p.m.** Julian Peck bangs on the glass, demanding to buy the collar before the reading. Helen refuses. Big Dog, across the street with a wrapped book for Piper, sees the argument.
 - **11:30 p.m.** Mara returns for her forgotten gloves, finds the compartment empty, and realizes Helen got there first. She has already made a paste copy, intending to steal the letter herself.
 - **12:05 a.m.** Mara swaps the real collar for the paste copy, then panics and pulls the paste copy too, meaning to hide both until she can search the real collar. For nine minutes the velvet is empty. This is the window Big Dog sees.
-- **12:14 a.m.** Big Dog sees the empty cushion, photographs it, and leaves. He tells no one. He is afraid the photo will make him look like the thief.
+- **12:14 a.m.** Big Dog sees the empty cushion, photographs it, and keeps the proof. In the morning he brings the case to Piper.
 - **12:20 a.m.** Mara puts the paste collar back in the window. In the dark it looks right. She hides the real collar inside a hollow Christmas annual on the staff shelf.
 - **Morning.** Helen "discovers" the paste collar and calls it a miracle return, because admitting a theft would bring police, and police would ask about the compartment.
 
@@ -70,14 +70,14 @@ Wants to solve a fair case and protect Tiger's pride. Needs to trust a partner w
 Wants the real ribbon. Knows the paste is wrong before any human does. His refusals are clues, not cute interruptions.
 
 ### Big Dog
-Wants to help Piper and stay out of the dock. Hid the midnight photo until the midpoint. His lie is cowardice, not guilt. The photo later proves the nine-minute empty window, which breaks Helen's "it never left" story.
+Wants to help Piper. He is the man she loves, a positive partner, and the client who found the empty window. He photographs the midnight velvet and brings her the case. The photo later proves the nine-minute empty window, which breaks Helen's "it never left" story.
 
 Cameo and part:
-1. Opening corkboard: his note, the midnight photo face-down, Open Case
-2. Early suspicion: he was there, he waited, he looks guilty
-3. Midpoint: he turns over the photo and admits why he waited
-4. Path C: Piper can choose to pressure him or trust him; trusting him unlocks the photo earlier
-5. Close: he is waiting when the case stamps SOLVED, and the last line is personal
+1. Opening: his note, the midnight photo, the case in Piper's hands
+2. He stays nearby and can tell her what midnight looked like
+3. Midpoint: he turns over the photo and names the hour Helen cannot explain
+4. Path C: Piper can trust him first or ask what he saw; both talks treat him as an ally
+5. Close: he is there when the case stamps SOLVED, and the last line is personal
 
 ### Helen Voss, owner
 Public face: calm, literary, insured the display.
@@ -104,7 +104,7 @@ Witness. Saw a green coat at 12:20. Helen also owns a green coat. This is a deli
 1. **The collar came back, so maybe it was never stolen.** Tiger's refusal proves the returned collar is wrong.
 2. **Helen insured it, so Helen stole it.** She did commit a crime that night. It was not the theft.
 3. **Julian shouted and later has a collar.** His collar is a replica. His obsession is real. His theft is not.
-4. **Big Dog was there at midnight and hid it.** He hid a photo, not the collar. The photo becomes proof.
+4. **Big Dog was there at midnight.** He kept a photo, not the collar. The photo becomes proof.
 5. **The baker saw a green coat.** Two people wear green. The thread in the real lining matches Mara's mend, not Helen's hem.
 6. **The torn book page is the lost chapter.** The tear is a hiding place. The missing page is a map of the compartment, not the chapter.
 7. **The due-date slip means a library thief.** The slip was Vale's bookmark, used as a pull-tab for the compartment. Tomorrow's date is the reading.

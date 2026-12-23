@@ -38,14 +38,14 @@ Confirmed:
 - Visual world: evidence corkboard, with the comic-style red masthead ADVENTURES OF PIPER SAGE.
 - Tone: warm leads, real stakes.
 - Choices: fair branches that keep the solving clues reachable, plus a decision tree with multiple path storylines so the chapter is replayable.
-- Dale has a cameo and a real part. His in-game name is Big Dog. He is the client who found the empty window and left the case.
+- Dale has a cameo and a real part. His in-game name is Big Dog. He is Piper's partner in life, the man who found the empty window, kept the photograph, and brought her the case. He is a positive character.
 - Chapter One length: one complete evening, about 35 to 50 minutes, with save and resume.
 - Quality over speed; built over the next few days.
 - New GitHub repository, separate from NHL Savant.
 - Chapter One outline is approved. Build from that plot.
 - Chapter One opens with a warmer setup: Piper, Tiger, Big Dog, and the Lantern before the theft.
 - Progress is gated by click puzzles: photo flip, window search, paste test, path puzzles, timeline, and the hollow annual.
-- Motion is part of the comic: pins drop, yarn draws, panels wipe in, the photo flips, the solved stamp lands. Reduced motion keeps the state changes.
+- Motion is part of the comic: pins drop, yarn draws, panels wipe in, pictures drift, balloons pop, cutscenes stamp the hour, the photo flips, the solved stamp lands. Reduced motion keeps the state changes.
 
 Confirmed after build:
 - GitHub repository: https://github.com/dpk1212/piper-sage

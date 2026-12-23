@@ -397,12 +397,94 @@ button:focus-visible, a:focus-visible {
   overflow: visible;
 }
 
+.hero-clip {
+  overflow: hidden;
+  background: #0d0906;
+}
+
 .scene img.hero {
   width: 100%;
   max-height: 38dvh;
   object-fit: cover;
   object-position: center 28%;
   display: block;
+}
+
+.ken {
+  transform-origin: center 30%;
+  animation: kenBurns 9s var(--ease) both;
+}
+
+.caption-in { animation: captionIn 420ms var(--ease) 80ms both; }
+.balloon-pop { animation: balloonPop 460ms var(--ease) 160ms both; }
+
+.cutscene-scene {
+  background: #0d0906;
+  color: var(--cream);
+}
+
+.cutscene {
+  margin: 10px 10px 0;
+  border: 4px solid #0d0906;
+  background: #0d0906;
+  box-shadow: inset 0 18px 0 #0d0906, inset 0 -18px 0 #0d0906;
+}
+
+.cutscene-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #0d0906;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.cutscene-art {
+  width: 100%;
+  max-height: 52dvh;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.time-stamp {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 10px;
+  border: 3px solid var(--yarn);
+  background: rgba(255, 246, 228, 0.92);
+  color: var(--yarn);
+  font-family: "Archivo Black", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.cut-caption,
+.cut-balloon {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.cutscene-scene .comic-nav,
+.cutscene-scene .page-count {
+  color: var(--cream);
+}
+
+.cutscene-scene .ghost {
+  color: var(--cream);
+  border-color: rgba(255, 246, 228, 0.35);
+}
+
+.cutscene-scene .comic-nav .primary,
+.cutscene-scene .comic-nav .ghost {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 10px 14px 0;
 }
 
 .scene img.hero.photo-hero {
@@ -790,7 +872,65 @@ button:focus-visible, a:focus-visible {
   border-color: rgba(255, 246, 228, 0.45);
 }
 
-.accuse-board { padding-bottom: 210px; }
+.accuse-board { padding-bottom: 120px; }
+
+.case-brief,
+.proof-check,
+.proof-chips,
+.clue-group {
+  width: min(94vw, 640px);
+  margin: 12px auto 0;
+}
+
+.case-brief h2,
+.proof-check h2,
+.clue-group h2 {
+  margin: 0 0 8px;
+  color: var(--cream);
+  font-family: "Archivo Black", sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.case-brief p,
+.proof-check p,
+.proof-check .proof-lead {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  background: #f3e6c8;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.proof-check .proof-lead {
+  background: transparent;
+  color: var(--cream);
+  box-shadow: none;
+  padding: 0 0 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.proof-check p.need { outline: 2px solid var(--yarn); }
+
+.proof-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.proof-chips p {
+  margin: 0;
+  padding: 8px 10px;
+  background: #f3e6c8;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 0.82rem;
+}
+
+.proof-chips p.need { outline: 2px solid var(--yarn); }
+
+.clue-group .clue-pin { margin-bottom: 10px; }
 
 .accuse-grid {
   display: grid;
@@ -838,16 +978,9 @@ button:focus-visible, a:focus-visible {
 
 .accuse-actions {
   width: min(94vw, 640px);
-  margin: 16px auto;
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 72px;
-  z-index: 4;
+  margin: 16px auto 24px;
+  position: relative;
   padding: 8px 0 4px;
-  background:
-    linear-gradient(180deg, transparent, rgba(42, 20, 8, 0.88) 28%),
-    transparent;
 }
 .accuse-actions .primary { width: 100%; margin: 0 0 10px; }
 .accuse-board .ghost { color: var(--cream); border-color: rgba(255, 246, 228, 0.45); }
@@ -910,6 +1043,14 @@ button:focus-visible, a:focus-visible {
   margin: 12px 0 6px;
 }
 
+.accuse-help {
+  width: min(94vw, 640px);
+  margin: -2px auto 8px;
+  color: var(--cream);
+  font-size: 0.88rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
 .pin-choice { text-align: center; }
 
 .pin-drop { animation: pinDrop 560ms var(--ease) both; }
@@ -952,8 +1093,24 @@ button:focus-visible, a:focus-visible {
   70% { translate: 5px 0; }
 }
 
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes captionIn {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@keyframes balloonPop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
 @media (max-height: 740px) {
   .scene img.hero { max-height: 30dvh; }
+  .cutscene-art { max-height: 38dvh; }
   .caption { padding: 6px 10px; font-size: 0.86rem; }
   .balloon { margin: 8px; padding: 10px 12px 12px; }
   .balloon p { margin-bottom: 0; }
@@ -987,7 +1144,7 @@ button:focus-visible, a:focus-visible {
 }
 
 @media (min-width: 860px) {
-  .board, .board-play { padding: 0 3vw 96px; overflow: auto; }
+  .board, .board-play { padding: 12px 3vw 96px; overflow: auto; }
   .board-play { overflow: auto; }
   .board {
     display: grid;
@@ -1050,6 +1207,14 @@ button:focus-visible, a:focus-visible {
   .dog-pin { width: 104px; }
   .dog-pin img.shot { max-height: 92px; aspect-ratio: 5 / 4; }
   .scene img.hero { max-height: 46dvh; }
+  .cutscene { width: min(860px, calc(100% - 20px)); margin-left: auto; margin-right: auto; }
+  .cutscene-art { max-height: 38dvh; }
+  .cutscene-scene .comic-nav .primary,
+  .cutscene-scene .comic-nav .ghost {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
   .scene img.search-hero,
   .scene .picture-stage img.hero {
     max-height: none;
@@ -1088,7 +1253,8 @@ button:focus-visible, a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pin-drop, .panel-in, .flip-in, .slam, .yarn-draw, .shake {
+  .pin-drop, .panel-in, .flip-in, .slam, .yarn-draw, .shake,
+  .ken, .caption-in, .balloon-pop {
     animation: none;
   }
   .polaroid-inner { transition: none; }

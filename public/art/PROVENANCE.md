@@ -31,6 +31,9 @@ Generated comic illustrations for the playable chapter, using the supplied photo
 - Portraits: `piper-sage-portrait.jpg`, `tiger-portrait.jpg`, `big-dog-portrait.jpg`, `helen-portrait.jpg`, `mara-portrait.jpg`, `julian-portrait.jpg`, `nell-portrait.jpg`
 - Couple and home: `couple-comic.jpg`, `couple-lantern.jpg`, `piper-tiger-home.jpg`, `solved-together.jpg`, `cover.jpg`
 - Case scenes: `splash-door.jpg`, `shop-window-collar.jpg`, `shop-window-empty.jpg`, `shop-interior-morning.jpg`, `paste-collar.jpg`, `alley-night.jpg`, `alley-paws.jpg`, `bakery-night.jpg`, `hotel-bin.jpg`, `staff-shelf.jpg`, `catalog-drawer.jpg`, `midnight-polaroid.jpg`, `torn-page-book.jpg`, `dust-jacket-letter.jpg`, `real-collar-annual.jpg`, `piper-inspect-collar.jpg`, `bigdog-street.jpg`
+- Cutscene plates: `cut-midnight-empty.jpg`, `cut-helen-letter.jpg`, `cut-julian-glass.jpg`, `cut-collar-door.jpg`, `cut-hollow-book.jpg`
+
+`splash-door.jpg` and `piper-inspect-collar.jpg` were redrawn as comic illustrations so the chapter stays in the same ink world as `couple-lantern.jpg`.
 
 `alley-paws.jpg` is `alley-night.jpg` with Tiger's comic paw prints drawn onto the wet street.
 

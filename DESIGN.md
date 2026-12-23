@@ -91,7 +91,9 @@ Paper is rectangular and slightly rotated. Pins are circular photographic brass 
 
 **Open Case.** Gift-and-magnifier cutout at card scale, red title, torn paper, brass pin.
 
-**Comic panel.** Image, caption strip, speech balloon with a hard tail.
+**Comic panel.** Image, caption strip, speech balloon with a hard tail. The picture drifts, the caption wipes in, and the balloon pops.
+
+**Cutscene.** A full-night comic beat that interrupts the case: time stamp, drifting picture, caption, balloon. Tap the picture or Continue to stay with the night.
 
 **Picture puzzle.** The artwork is the control. Hotspots stay invisible until a brass pin drops on a found place. A wrong tap shakes the panel.
 
@@ -101,7 +103,7 @@ Paper is rectangular and slightly rotated. Pins are circular photographic brass 
 
 **Preview.** A separate page at `/preview/`. Comic pictures fill the viewport. A thin photographic cork rim stays around the comic. The masthead is pinned. Captions and balloons stay. Turn the page is the only action. No puzzles, clues, or accusation.
 
-Motion: pins drop, yarn draws, panels wipe in, the polaroid flips, the solved stamp slams. Reduced motion keeps the state change and drops the travel.
+Motion: pins drop, yarn draws, panels wipe in, pictures drift, captions wipe, balloons pop, cutscene stamps slam, the polaroid flips, the solved stamp slams. Reduced motion keeps the state change and drops the travel.
 
 ## Do's and Don'ts
 
